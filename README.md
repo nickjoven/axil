@@ -8,9 +8,28 @@ the join on a shared axis. Working name; rename freely.)
 
 ## Status
 
-A coordinate-fusion **core**, not yet a driver. `axil.py` is the model;
-`check.py` is the proof that the three modalities converge. No OS control is
-wired yet — that is the next layer (see *Backends*).
+A coordinate-fusion **core** and a **generative** layer over it, not yet a
+driver. `axil.py` is the fixed-grid model; `surface.py` generalizes it to
+arbitrary content-agnostic adherents; `check.py` and `check_surface.py` are the
+proofs. No OS control is wired yet — that is the next layer (see *Backends*).
+
+## The minimum alphabet
+
+Assume almost nothing about the information. The whole system is three
+primitives and a refusal:
+
+- **surface** — an addressable region coordinates live on.
+- **coordinate map** — a parametrization (voice / WASD / mouse) that resolves
+  an input to a place on a surface.
+- **spatial adherent** — anything that adheres to a position, `(id, x, y)`.
+  *What it is* — button, word, file, cell — is not our business.
+
+The coordinate maps are **generated from the adherents present, locally and
+declaratively**, not assumed: the voice address tree grows deeper only where
+adherents cluster, WASD steps to real neighbours, mouse snaps to the nearest.
+Add or move an adherent and only the local addresses re-grow. `axil.py`'s fixed
+b-adic grid is the special case of this on an even lattice — the assumption is a
+consequence, shown in `check_surface.py`.
 
 ## The one idea
 
@@ -64,7 +83,8 @@ adapters (one per modality)        →  fuse()  →  drivers (one per surface)
 ## Run
 
 ```sh
-python3 check.py        # prints the convergence proof
+python3 check.py            # the three modalities converge (fixed grid)
+python3 check_surface.py    # convergence survives generated, content-agnostic maps
 ```
 
 ## Open / could sharpen
