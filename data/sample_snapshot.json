@@ -1,0 +1,14 @@
+{
+  "mode": "sample",
+  "surface": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+  "adherents": [
+    {"id": "Taskbar",     "name": "Taskbar", "type": "ControlType.Pane",   "x": 0,    "y": 1032, "w": 1920, "h": 48},
+    {"id": "Editor",      "name": "Editor",  "type": "ControlType.Window", "x": 100,  "y": 60,   "w": 900,  "h": 900},
+    {"id": "Browser",     "name": "Browser", "type": "ControlType.Window", "x": 1010, "y": 60,   "w": 880,  "h": 900},
+    {"id": "Terminal",    "name": "Terminal","type": "ControlType.Window", "x": 620,  "y": 1,    "w": 668,  "h": 525},
+    {"id": "Files",       "name": "Files",   "type": "ControlType.Window", "x": 29,   "y": 249,  "w": 1139, "h": 641},
+    {"id": "Dialog",      "name": "Dialog",  "type": "ControlType.Window", "x": 700,  "y": 400,  "w": 400,  "h": 260},
+    {"id": "TrayClock",   "name": "Clock",   "type": "ControlType.Button", "x": 1840, "y": 1040, "w": 70,   "h": 40},
+    {"id": "StartButton", "name": "Start",   "type": "ControlType.Button", "x": 8,    "y": 1040, "w": 48,   "h": 40}
+  ]
+}

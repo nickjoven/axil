@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# live screen captures are private + regenerable; ship the sample instead
+data/surface_snapshot.json
