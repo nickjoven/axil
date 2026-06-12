@@ -11,7 +11,8 @@ the join on a shared axis. Working name; rename freely.)
 A coordinate-fusion **core** and a **generative** layer over it, not yet a
 driver. `axil.py` is the fixed-grid model; `surface.py` generalizes it to
 arbitrary content-agnostic adherents; `check.py` and `check_surface.py` are the
-proofs. No OS control is wired yet — that is the next layer (see *Backends*).
+proofs. A Windows-UI backend is wired (read the live screen, drive the cursor)
+behind a safety boundary — see *Real surface*.
 
 ## The minimum alphabet
 
@@ -74,18 +75,47 @@ adapters (one per modality)        →  fuse()  →  drivers (one per surface)
                                          string
 ```
 
-- **Core** (`axil.py`): pure, deterministic, platform-independent.
-- **Backends** (next): a terminal/CLI driver (reachable here) and a Windows-UI
-  driver via `powershell.exe` interop (`SetCursorPos`/SendKeys/UIAutomation —
-  verified reachable from WSL). Real input: WASD/mouse in a terminal; XInput
-  gamepad and Windows Speech on the Windows side.
+- **Core** (`axil.py`, `surface.py`): pure, deterministic, platform-independent.
+- **Windows-UI backend** (built): input via UIAutomation (`winsurface.ps1` +
+  `ingest.py`), output via `SetCursorPos` (`drive.py`), looped in
+  `demo_loop.py` — all over `powershell.exe` interop from WSL. Still to come:
+  real-time input capture (WASD/mouse in a terminal; XInput gamepad and Windows
+  Speech on the Windows side), a terminal/CLI driver, and the action channel.
 
 ## Run
 
 ```sh
 python3 check.py            # the three modalities converge (fixed grid)
 python3 check_surface.py    # convergence survives generated, content-agnostic maps
+python3 ingest.py           # capture the live screen -> data/surface_snapshot.json
+python3 check_real.py       # the three maps converge on REAL screen elements
+python3 demo_loop.py --address 8        # resolve a real element by voice (dry run)
+python3 demo_loop.py --snap 0.5 0.5 --drive   # ...and move the real cursor to it
 ```
+
+## Real surface
+
+The minimum alphabet pays off when the adherents are real and unknown. The
+Windows surface layer (via `powershell.exe` UIAutomation, reachable from WSL):
+
+- `winsurface.ps1` + `ingest.py` — enumerate the foreground window's live
+  control elements as adherents `(id, x, y)`, normalized over the window;
+  `load_adherents()` feeds them straight into `surface.py`. No per-app config —
+  the screen organizes itself.
+- `check_real.py` — proves voice / mouse / WASD converge on the **same real
+  element** (17/17 on a terminal window), addresses deepen with on-screen
+  density, and genuine overlaps (a pane and its child sharing a centre) are
+  named, not faked.
+- `drive.py` — the output edge: `move_to(nx, ny, surface)` sets the real
+  Windows cursor (Win32 `SetCursorPos`); `click()` exists but is never the
+  default. `demo_loop.py` runs the whole loop: ingest → generated maps → pick a
+  target by any modality → cursor.
+
+**Safety boundary.** Reading the surface is free; *actuating* it is gated.
+`demo_loop.py` is a dry run by default — it prints the resolved element and its
+pixel point. `--drive` moves the real cursor (reading and restoring the prior
+position; never clicking), and is intended to run only with explicit operator
+intent.
 
 ## Open / could sharpen
 
