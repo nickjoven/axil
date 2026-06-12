@@ -43,7 +43,7 @@ elif a.address:
 elif a.snap:
     target, modality = snap(tuple(a.snap), ad), "mouse"
 else:
-    target, modality = ad[0][0], "default(first)"
+    target, modality = snap((0.5, 0.5), ad), "default(centre)"
 
 if target is None or target not in pos:
     raise SystemExit(f"no adherent for that request (modality={modality})")
